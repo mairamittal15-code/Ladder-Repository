@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  apache-proxy:
+    build: .
+    ports:
+      - "8080:80"
+    networks:
+      - proxy-net
+    environment:
+      - APACHE_LOG_LEVEL=info
+
+networks:
+  proxy-net:
+    driver: bridge
